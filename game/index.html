@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aurora Sheet Curling</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="src/style.css">
+  <script defer src="src/main.js"></script>
+</head>
+<body>
+  <canvas id="sky" width="1920" height="1200" aria-hidden="true"></canvas>
+  <main id="game" aria-label="Aurora Sheet Curling">
+    <canvas id="sheet" width="1920" height="1200" aria-label="Curling sheet. Aim with left and right, adjust power with up and down, curl with A and D, and throw with Space."></canvas>
+    <section id="title">
+      <h1>Aurora Sheet Curling</h1>
+      <div class="panel menu">
+        <div class="eyebrow">Difficulty</div>
+        <div class="levels">
+          <button data-level="0"><kbd>1</kbd> Rookie</button>
+          <button data-level="1"><kbd>2</kbd> Club</button>
+          <button data-level="2"><kbd>3</kbd> Pro</button>
+        </div>
+        <button class="action" id="start">Start match <span class="shortcut">Space</span><i>→</i></button>
+        <h3>How to play</h3>
+        <div class="guide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg>Aim &amp; power<span>Move &amp; drag or <kbd>← →</kbd> <kbd>↑ ↓</kbd></span></div>
+        <div class="guide"><svg viewBox="0 0 24 24"><path d="M18 6a9 9 0 1 0 2 9M18 1v6h-6"/></svg>Curl<span><kbd>A</kbd> <kbd>D</kbd></span></div>
+        <div class="guide"><svg viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg>Throw<span>Release mouse or <kbd>Space</kbd></span></div>
+        <div class="guide"><svg viewBox="0 0 24 24"><path d="m10 11 9-9M4 11l4-2 7 7-2 4-3 2-9-9zM4 16l3-3m0 6 3-3"/></svg>Sweep<span>Scrub mouse or hold <kbd>Space</kbd></span></div>
+      </div>
+    </section>
+    <section id="match" hidden>
+      <div class="panel score">
+        <div class="row"><h2 id="endNo"></h2><span id="difficulty" class="tag"></span></div>
+        <div id="board"></div>
+        <div class="row hammer">
+          <svg viewBox="0 0 24 24"><path d="m4 19 10-10m-5-3 4-4 9 9-4 4z" stroke-width="3"/></svg>
+          Hammer <strong id="last"></strong>
+        </div>
+        <h3>Stones left</h3>
+        <div class="reserves"><div id="red"></div><div id="yellow"></div></div>
+      </div>
+      <aside class="panel delivery" id="delivery">
+        <div class="eyebrow" id="throwNo"></div>
+        <h2 id="phase"></h2>
+        <div class="row">Power <b id="powerLabel"></b></div>
+        <div id="meter"><div id="fill"></div></div>
+        <div class="row">Curl <b id="turn"></b></div>
+        <div class="row turnButtons">
+          <button id="less" aria-label="Curl left">↶</button><div id="pips"></div><button id="more" aria-label="Curl right">↷</button>
+        </div>
+        <button class="action" id="launch"></button>
+        <p id="advice"></p>
+      </aside>
+      <aside id="summary" class="panel" hidden>
+        <div class="eyebrow" id="overline"></div>
+        <h2 id="outcome"></h2>
+        <div id="points"></div>
+        <p id="detail"></p>
+        <button class="action" id="next"></button>
+      </aside>
+    </section>
+    <div id="tools">
+      <button id="pause" title="Pause (P)" aria-label="Pause game" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg></button>
+      <button id="sound" title="Mute (M)" aria-label="Toggle sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path id="silent" d="m16 9 6 6m0-6-6 6"/></svg></button>
+    </div>
+    <div id="veil" hidden>
+      <div class="panel">
+        <div class="eyebrow">Aurora Sheet Curling</div>
+        <h2>Paused</h2>
+        <p>Score one for each stone in the house closer to the center than your opponent’s best. The hammer throws last.</p>
+        <button class="action" id="resume">Resume <kbd>P</kbd></button>
+        <button id="restart">New match <kbd>R</kbd></button>
+        <button id="home">Main menu <kbd>Esc</kbd></button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
